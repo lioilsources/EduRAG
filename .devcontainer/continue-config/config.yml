@@ -1,11 +1,36 @@
 models:
-  - name: spark-ol1n
+  # --- Primární coding assistant ---
+  - name: Go Dev (DGX Spark)
     provider: openai
-    model: gdx-spark   # ← uprav na přesný název modelu, který tvůj SPARK endpoint podporuje
-    apiBase: http://lunaroute:8081/v1
-    apiKey: "${{ secrets.SPARK_API_KEY }}"   # načte se z .env
+    model: llm-dev
+    apiBase: https://llm.ol1n.com/v1
+    requestOptions:
+      headers:
+        CF-Access-Client-Id: ${{ secrets.CFAccessClientId }}"
+        CF-Access-Client-Secret: ${{ secrets.CFAccessClientSecret }}""
+        Authorization: "Bearer dummy"
 
 tabAutocompleteModel:
   name: spark-ol1n
 
 # Případně další nastavení (rules, prompts atd.)
+prompts:
+  - name: go-review
+    description: Go code review
+    prompt: |
+      Review this Go code. Focus on error handling, interface design,
+      goroutine leaks, context propagation, and naming conventions.
+
+  - name: go-test
+    description: Vygeneruj Go testy
+    prompt: |
+      Generate table-driven Go tests using testify/require. Cover edge cases.
+
+context:
+  - provider: code
+  - provider: docs
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: folder
+  - provider: codebase
