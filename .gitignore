@@ -39,3 +39,15 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+# devconv:start
+.env.*
+!.env.example
+*.p8
+*.p12
+*.jks
+key.properties
+.claude/settings.local.json
+CLAUDE.local.md
+bin/
+*.pyc
+# devconv:end
